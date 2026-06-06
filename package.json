@@ -1,0 +1,62 @@
+{
+  "name": "claude-counter",
+  "displayName": "Claude Counter",
+  "description": "Monitors Claude AI session and weekly token usage directly in the VSCode status bar",
+  "version": "1.0.0",
+  "publisher": "abrahaofv",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abrahaofv/claude-counter-vscode"
+  },
+  "homepage": "https://github.com/abrahaofv/claude-counter-vscode#readme",
+  "keywords": ["claude", "anthropic", "tokens", "usage", "status bar"],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeCounter.setSessionToken",
+        "title": "Claude Counter: Configurar Session Token"
+      },
+      {
+        "command": "claudeCounter.refresh",
+        "title": "Claude Counter: Atualizar Agora"
+      },
+      {
+        "command": "claudeCounter.clearCredentials",
+        "title": "Claude Counter: Limpar Credenciais"
+      },
+      {
+        "command": "claudeCounter.showDetails",
+        "title": "Claude Counter: Mostrar Detalhes"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Counter",
+      "properties": {
+        "claudeCounter.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 60,
+          "minimum": 30,
+          "maximum": 300,
+          "description": "Intervalo de atualização automática em segundos"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}

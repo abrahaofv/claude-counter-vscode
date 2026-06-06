@@ -1,0 +1,24 @@
+# Compilado
+out/
+
+# Dependências
+node_modules/
+
+# Pacote gerado
+*.vsix
+
+# Ambiente de testes
+.vscode-test/
+
+# Arquivos de ambiente (nunca commitar chaves/tokens)
+.env
+.env.*
+*.env
+
+# Logs
+*.log
+logs/
+
+# Cache do sistema
+.DS_Store
+Thumbs.db
